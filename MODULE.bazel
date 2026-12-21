@@ -20,7 +20,7 @@ bazel_dep(name = "quill", version = "14.0.0")
 bazel_dep(name = "rules_cc", version = "0.2.31")
 bazel_dep(name = "rules_python", version = "2.5.2")
 bazel_dep(name = "rules_shell", version = "0.10.0")
-bazel_dep(name = "toolchains_llvm", version = "1.13.0")
+bazel_dep(name = "toolchains_llvm", version = "1.14.0")
 
 # See llvm-project/utils/bazel/MODULE.bazel
 bazel_dep(name = "llvm", version = "0.8.27")
@@ -53,7 +53,7 @@ llvm.toolchain(
     cxx_standard = {"": "c++2d"},
     linker = {"": "mold"},
     linker_version = "latest",
-    llvm_version = "23.1.5",
+    llvm_version = "23.1.7",
 )
 use_repo(llvm, "llvm_toolchain", "llvm_toolchain_llvm")
 
