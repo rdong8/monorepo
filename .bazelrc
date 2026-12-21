@@ -32,6 +32,7 @@ build --per_file_copt=^src/.*@\
 -Wextra,\
 -Wformat=2,\
 -Wimplicit-fallthrough,\
+-Wlifetime-safety-permissive,\
 -Wnull-dereference,\
 -Wpedantic,\
 -Wnon-virtual-dtor,\
