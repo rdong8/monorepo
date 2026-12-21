@@ -26,4 +26,5 @@ brew "zellij"
 # Monorepo-specific
 brew "bazelisk"
 brew "buildifier"
+brew "buildozer"
 brew "llvm"
