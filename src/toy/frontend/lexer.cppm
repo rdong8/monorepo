@@ -234,7 +234,7 @@ class Lexer
     {
         self.identifier_string = static_cast<char>(self.get_last_character());
 
-        while (std::isalnum(static_cast<Character>(self.last_character = Token{self.get_next_char()})) ||
+        while ((std::isalnum(static_cast<Character>(self.last_character = Token{self.get_next_char()})) != 0) ||
                self.get_last_character() == '_')
         {
             self.identifier_string += static_cast<char>(self.last_character);
@@ -261,7 +261,7 @@ class Lexer
     [[nodiscard, gnu::hot]]
     auto get_token(this Self &self) -> Token
     {
-        while (std::isspace(self.get_last_character()))
+        while (std::isspace(self.get_last_character()) != 0)
         {
             self.last_character = Token{self.get_next_char()};
         }
@@ -269,12 +269,12 @@ class Lexer
         self.last_location.line = self.current_line_number;
         self.last_location.column = self.current_column_number;
 
-        if (std::isalpha(self.get_last_character()))
+        if (std::isalpha(self.get_last_character()) != 0)
         {
             return self.get_identifier_like();
         }
 
-        if (std::isdigit(self.get_last_character()) || self.get_last_character() == '.')
+        if ((std::isdigit(self.get_last_character()) != 0) || self.get_last_character() == '.')
         {
             std::string number_string{};
 
@@ -282,7 +282,7 @@ class Lexer
             {
                 number_string += static_cast<char>(self.last_character);
                 self.last_character = Token{self.get_next_char()};
-            } while (std::isdigit(self.get_last_character()) || self.get_last_character() == '.');
+            } while ((std::isdigit(self.get_last_character()) != 0) || self.get_last_character() == '.');
 
             auto const result = std::from_chars(std::to_address(number_string.begin()),
                                                 std::to_address(number_string.end()), self.number_value);
@@ -340,12 +340,12 @@ class LexerBuffer final : public Lexer
 
         while (this->current < this->end && *this->current != '\0' && *this->current != '\n')
         {
-            ++this->current;
+            std::advance(this->current, 1);
         }
 
         if (this->current < this->end && *this->current != '\0')
         {
-            ++this->current;
+            std::advance(this->current, 1);
         }
 
         return llvm::StringRef{begin, static_cast<std::size_t>(this->current - begin)};

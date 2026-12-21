@@ -21,6 +21,8 @@ Checks:
   -readability-static-in-anonymous-namespace,
 
 CheckOptions:
+  bugprone-invalid-enum-default-initialization.IgnoredEnums: '::std::errc'
+
   cppcoreguidelines-special-member-functions.AllowImplicitlyDeletedCopyOrMove: true
   cppcoreguidelines-special-member-functions.AllowMissingMoveFunctionsWhenCopyIsDeleted: true
   cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor: true
