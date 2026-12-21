@@ -1,0 +1,9 @@
+[[rules]]
+patterns = ["external/**"]
+skip_function_body = true
+lint = false
+format = false
+
+[[rules]]
+patterns = ["**/tests/**", "**/*.hpp"]
+background_index = false
