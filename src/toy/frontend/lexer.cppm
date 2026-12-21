@@ -4,7 +4,6 @@ module;
 #include <llvm/Support/FormatProviders.h>
 #include <llvm/Support/FormatVariadic.h>
 #include <llvm/Support/raw_ostream.h>
-#include <magic_enum/magic_enum.hpp>
 
 #include "src/toy/macros.hpp"
 
@@ -288,7 +287,7 @@ class Lexer
                                                 std::to_address(number_string.end()), self.number_value);
 
             TOY_ASSERT(result.ec == std::errc{}, "from_chars failed on {} after parsing {} characters: got error: {}",
-                       number_string, result.ptr - number_string.data(), magic_enum::enum_name(result.ec));
+                       number_string, result.ptr - number_string.data(), std::make_error_code(result.ec).message());
 
             return Token::Number;
         }
