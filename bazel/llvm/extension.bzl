@@ -8,7 +8,7 @@ See:
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 def _llvm_raw_impl(_module_context):
-    COMMIT = "82974f9bac7b8d3d2532fcaaa8378de28c7f9984"
+    COMMIT = "314db007409bf98c796ae09a722cdee899183d65"
 
     http_archive(
         name = "llvm-raw",
