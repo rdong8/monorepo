@@ -73,5 +73,9 @@ build:lto \
 build:profile \
     --copt=-pg
 
+build:trace \
+    --features=trace \
+    --output_groups=+trace_files
+
 build --@quill//:disable_non_prefixed_macros
 build --@quill//:std_module=@std_module
