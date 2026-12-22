@@ -39,6 +39,7 @@ git_override(
 
 llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm")
 llvm.toolchain(
+    c_standard = {"": "c2y"},
     # TODO: https://github.com/bazelbuild/bazel-central-registry/pull/10539
     conly_flags = {
         "": [

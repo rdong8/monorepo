@@ -18,9 +18,6 @@ build \
     --copt=-fvisibility=hidden \
     --cxxopt=-fvisibility-inlines-hidden
 
-# TODO: https://github.com/bazel-contrib/toolchains_llvm/issues/592
-build --conlyopt=-std=c23
-
 build --linkopt=-Wl,-fatal-warnings
 
 build --per_file_copt=^src/.*@\
