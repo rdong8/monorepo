@@ -33,6 +33,8 @@ build --per_file_copt=^src/.*@\
 -Wformat=2,\
 -Wimplicit-fallthrough,\
 -Wlifetime-safety-permissive,\
+-Wlifetime-safety-suggestions,\
+-Wlifetime-safety-validations,\
 -Wnull-dereference,\
 -Wpedantic,\
 -Wnon-virtual-dtor,\

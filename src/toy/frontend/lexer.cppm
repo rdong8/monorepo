@@ -111,7 +111,7 @@ template <> struct format_provider<toy::Token>
     }
 };
 
-auto operator<<(llvm::raw_ostream &stream, toy::Token token) -> llvm::raw_ostream &
+auto operator<<(llvm::raw_ostream &stream [[clang::lifetimebound]], toy::Token token) -> llvm::raw_ostream &
 {
     format_provider<toy::Token>::format(token, stream, {});
     return stream;
@@ -154,7 +154,7 @@ class Lexer
         std::ignore = self.get_next_token();
     }
 
-    [[nodiscard]] auto get_identifier(this Self const &self) -> llvm::StringRef
+    [[nodiscard]] auto get_identifier(this Self const &self [[clang::lifetimebound]]) -> llvm::StringRef
     {
         TOY_ASSERT(self.current_token == Token::Identifier, "Expected Token::Identifier, got current_token = {}",
                    self.current_token);
@@ -322,7 +322,8 @@ class Lexer
 class LexerBuffer final : public Lexer
 {
   public:
-    LexerBuffer(char const *begin, char const *end, std::string filename)
+    LexerBuffer(char const *begin [[clang::lifetimebound]], char const *end [[clang::lifetimebound]],
+                std::string filename)
         : Lexer{std::move(filename)}
         , current{begin}
         , end{end}

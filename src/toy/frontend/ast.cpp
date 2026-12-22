@@ -36,7 +36,7 @@ class ASTDumper final
     using Self = ASTDumper;
 
   public:
-    explicit ASTDumper(llvm::raw_ostream &output_stream = llvm::errs())
+    explicit ASTDumper(llvm::raw_ostream &output_stream [[clang::lifetimebound]] = llvm::errs())
         : stream{output_stream}
     {
     }
@@ -65,7 +65,7 @@ class ASTDumper final
         std::uint32_t &level;
 
       public:
-        explicit Indent(std::uint32_t &level)
+        explicit Indent(std::uint32_t &level [[clang::lifetimebound]])
             : level{level}
         {
             ++this->level;
@@ -101,7 +101,7 @@ class ASTDumper final
 
     /// Increases indent in the current scope
     [[nodiscard]]
-    auto indent(this Self &self) -> Indent
+    auto indent(this Self &self [[clang::lifetimebound]]) -> Indent
     {
         return Indent{self.current_indent};
     }

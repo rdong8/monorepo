@@ -56,7 +56,7 @@ class ExprAST
     }
 
     [[nodiscard]]
-    auto loc(this Self const &self) -> Location const &
+    auto loc(this Self const &self [[clang::lifetimebound]]) -> Location const &
     {
         return self.location_info;
     }
@@ -121,13 +121,13 @@ class LiteralExprAST final : public ExprAST
     }
 
     [[nodiscard]]
-    auto get_values(this Self const &self) -> llvm::ArrayRef<ASTPtr<ExprAST>>
+    auto get_values(this Self const &self [[clang::lifetimebound]]) -> llvm::ArrayRef<ASTPtr<ExprAST>>
     {
         return self.values;
     }
 
     [[nodiscard]]
-    auto get_dims(this Self const &self) -> llvm::ArrayRef<Dimension>
+    auto get_dims(this Self const &self [[clang::lifetimebound]]) -> llvm::ArrayRef<Dimension>
     {
         return self.dimensions;
     }
@@ -156,7 +156,7 @@ class VariableExprAST final : public ExprAST
     }
 
     [[nodiscard]]
-    auto get_name(this Self const &self) -> llvm::StringRef
+    auto get_name(this Self const &self [[clang::lifetimebound]]) -> llvm::StringRef
     {
         return self.name;
     }
@@ -186,16 +186,20 @@ class VarDeclExprAST final : public ExprAST
     }
 
     [[nodiscard]]
-    auto get_name(this Self const &self) -> llvm::StringRef
+    auto get_name(this Self const &self [[clang::lifetimebound]]) -> llvm::StringRef
     {
         return self.name;
     }
 
+    // TODO: remove once libc++ annotates std::experimental::propagate_const::get with [[clang::lifetimebound]]
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wlifetime-safety-lifetimebound-violation"
     [[nodiscard]]
-    auto get_initializer(this Self const &self) -> ExprAST const *
+    auto get_initializer(this Self const &self [[clang::lifetimebound]]) -> ExprAST const *
     {
         return self.initial_value.get();
     }
+#pragma clang diagnostic pop
 
     [[nodiscard]]
     auto get_type(this Self const &self) -> VarType
@@ -227,11 +231,14 @@ class ReturnExprAST final : public ExprAST
     {
     }
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wlifetime-safety-lifetimebound-violation"
     [[nodiscard]]
-    auto get_expr(this Self const &self) -> ExprAST const *
+    auto get_expr(this Self const &self [[clang::lifetimebound]]) -> ExprAST const *
     {
         return self.expression.get();
     }
+#pragma clang diagnostic pop
 
   private:
     ASTPtr<ExprAST> expression;
@@ -263,17 +270,20 @@ class BinaryExprAST final : public ExprAST
         return self.op;
     }
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wlifetime-safety-lifetimebound-violation"
     [[nodiscard]]
-    auto get_lhs(this Self const &self) -> ExprAST const *
+    auto get_lhs(this Self const &self [[clang::lifetimebound]]) -> ExprAST const *
     {
         return self.lhs.get();
     }
 
     [[nodiscard]]
-    auto get_rhs(this Self const &self) -> ExprAST const *
+    auto get_rhs(this Self const &self [[clang::lifetimebound]]) -> ExprAST const *
     {
         return self.rhs.get();
     }
+#pragma clang diagnostic pop
 
   private:
     char op;
@@ -303,13 +313,13 @@ class CallExprAST final : public ExprAST
     }
 
     [[nodiscard]]
-    auto get_callee(this Self const &self) -> llvm::StringRef
+    auto get_callee(this Self const &self [[clang::lifetimebound]]) -> llvm::StringRef
     {
         return self.callee;
     }
 
     [[nodiscard]]
-    auto get_args(this Self const &self) -> llvm::ArrayRef<ASTPtr<ExprAST>>
+    auto get_args(this Self const &self [[clang::lifetimebound]]) -> llvm::ArrayRef<ASTPtr<ExprAST>>
     {
         return self.arguments;
     }
@@ -337,11 +347,14 @@ class PrintExprAST final : public ExprAST
     {
     }
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wlifetime-safety-lifetimebound-violation"
     [[nodiscard]]
-    auto get_arg(this Self const &self) -> ExprAST const *
+    auto get_arg(this Self const &self [[clang::lifetimebound]]) -> ExprAST const *
     {
         return self.argument.get();
     }
+#pragma clang diagnostic pop
 
   private:
     ASTPtr<ExprAST> argument;
@@ -363,19 +376,19 @@ class PrototypeAST final
     }
 
     [[nodiscard]]
-    auto loc(this Self const &self) -> Location const &
+    auto loc(this Self const &self [[clang::lifetimebound]]) -> Location const &
     {
         return self.location_info;
     }
 
     [[nodiscard]]
-    auto get_name(this Self const &self) -> llvm::StringRef
+    auto get_name(this Self const &self [[clang::lifetimebound]]) -> llvm::StringRef
     {
         return self.name;
     }
 
     [[nodiscard]]
-    auto get_args(this Self const &self) -> llvm::ArrayRef<ASTPtr<VariableExprAST>>
+    auto get_args(this Self const &self [[clang::lifetimebound]]) -> llvm::ArrayRef<ASTPtr<VariableExprAST>>
     {
         return self.arguments;
     }
@@ -398,17 +411,20 @@ class FunctionAST final
     {
     }
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wlifetime-safety-lifetimebound-violation"
     [[nodiscard]]
-    auto get_prototype(this Self const &self) -> PrototypeAST const *
+    auto get_prototype(this Self const &self [[clang::lifetimebound]]) -> PrototypeAST const *
     {
         return self.prototype.get();
     }
 
     [[nodiscard]]
-    auto get_body(this Self const &self) -> ExprASTList const *
+    auto get_body(this Self const &self [[clang::lifetimebound]]) -> ExprASTList const *
     {
         return self.body.get();
     }
+#pragma clang diagnostic pop
 
   private:
     ASTPtr<PrototypeAST> prototype;
@@ -427,13 +443,13 @@ class ModuleAST final
     }
 
     [[nodiscard]]
-    auto begin(this Self const &self) -> auto
+    auto begin(this Self const &self [[clang::lifetimebound]]) -> auto
     {
         return self.functions.begin();
     }
 
     [[nodiscard]]
-    auto end(this Self const &self) -> auto
+    auto end(this Self const &self [[clang::lifetimebound]]) -> auto
     {
         return self.functions.end();
     }

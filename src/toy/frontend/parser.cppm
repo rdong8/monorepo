@@ -24,7 +24,7 @@ class Parser final
     using Self = Parser;
 
   public:
-    explicit Parser(Lexer &lexer)
+    explicit Parser(Lexer &lexer [[clang::lifetimebound]])
         : lexer{lexer}
     {
     }
