@@ -1,8 +1,0 @@
-@LIT_SITE_CFG_IN_HEADER@
-
-import os
-
-config.toy_tools_dir = "@TOY_TOOLS_DIR@"
-config.llvm_tools_dir = "@LLVM_TOOLS_DIR@"
-
-lit_config.load_config(config, os.path.join(os.path.dirname(__file__), "lit.cfg.py"))

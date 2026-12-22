@@ -1,106 +1,16 @@
 module(
-    name = "monorepo",
-    version = "latest",
+    name = "zlib-reprod",
+    version = "0.0.0",
 )
 
-# Dependencies
-
-bazel_dep(name = "abseil-cpp", version = "20260817.0")
-bazel_dep(name = "bazel_skylib", version = "1.9.2")
-bazel_dep(name = "bazelrc-preset.bzl", version = "1.10.0")
-bazel_dep(name = "boost", version = "1.93.0")
-bazel_dep(name = "boost.cobalt", version = "1.93.0")
-bazel_dep(name = "boost.unordered", version = "1.93.0")
-bazel_dep(name = "cpptrace", version = "1.0.4.bcr.1")
-bazel_dep(name = "google_benchmark", version = "1.10.0")
-bazel_dep(name = "googletest", version = "1.18.0.bcr.1")
-bazel_dep(name = "magic_enum", version = "0.10.0")
-bazel_dep(name = "platforms", version = "1.1.0")
-bazel_dep(name = "quill", version = "14.0.0")
-bazel_dep(name = "rules_cc", version = "0.2.31")
-bazel_dep(name = "rules_python", version = "2.5.2")
-bazel_dep(name = "rules_shell", version = "0.10.0")
 bazel_dep(name = "toolchains_llvm", version = "1.15.0")
-
-# See llvm-project/utils/bazel/MODULE.bazel
-bazel_dep(name = "llvm", version = "0.8.28")
-bazel_dep(name = "xz", version = "5.4.5.bcr.9", repo_name = "llvm_xz")
-bazel_dep(name = "zlib-ng", version = "2.3.3.bcr.2", repo_name = "llvm_zlib")
-bazel_dep(name = "zstd", version = "1.6.0", repo_name = "llvm_zstd")
-
-## cpptrace
-git_override(
-    module_name = "cpptrace",
-    commit = "9edc08b0ffafc6231e5f7b1f4e81ac0c0ccf75f0",
-    remote = "https://github.com/rdong8/cpptrace",
-)
-
-## toolchains_llvm
+bazel_dep(name = "zlib", version = "1.3.2")
 
 llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm")
 llvm.toolchain(
     c_standard = {"": "c2y"},
-    # TODO: https://github.com/bazelbuild/bazel-central-registry/pull/10539
-    conly_flags = {
-        "": [
-            "-DZ_HAVE_UNISTD_H",
-            "-D_DEFAULT_SOURCE",
-        ],
-        "linux-x86_64": [
-            "-DZ_HAVE_UNISTD_H",
-            "-D_DEFAULT_SOURCE",
-        ],
-    },
-    cxx_standard = {"": "c++2d"},
-    linker = {"": "mold"},
-    linker_version = "latest",
     llvm_version = "23.1.7",
 )
-use_repo(llvm, "llvm_toolchain", "llvm_toolchain_llvm")
+use_repo(llvm, "llvm_toolchain")
 
 register_toolchains("@llvm_toolchain//:all")
-
-# Dev dependencies
-
-bazel_dep(name = "graphviz", version = "14.0.0.bcr.3", dev_dependency = True)
-bazel_dep(name = "hedron_compile_commands", dev_dependency = True)
-bazel_dep(name = "rules_doxygen", version = "2.6.4", dev_dependency = True)
-
-## hedron_compile_commands
-## TODO: use https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2977r1.html
-git_override(
-    module_name = "hedron_compile_commands",
-    commit = "394f677d00a99ef31e7a3f7a831087edc6a58e73",
-    remote = "https://github.com/helly25/bazel-compile-commands-extractor",
-)
-
-## rules_doxygen
-
-git_override(
-    module_name = "rules_doxygen",
-    commit = "deb2dff1c745b6a8e393f78ab49735afd44d12bc",
-    remote = "https://github.com/rdong8/rules_doxygen",
-)
-
-doxygen_extension = use_extension("@rules_doxygen//:extensions.bzl", "doxygen_extension")
-use_repo(doxygen_extension, "doxygen")
-
-doxygen_awesome = use_extension("//bazel:doxygen_awesome.bzl", "doxygen_awesome")
-use_repo(doxygen_awesome, "doxygen_awesome")
-
-# C++ std module
-
-std_module = use_extension("//bazel:std_module.bzl", "std_module")
-use_repo(std_module, "std_module")
-
-# LLVM raw
-
-llvm_raw = use_extension("//bazel/llvm:extension.bzl", "llvm_raw")
-use_repo(llvm_raw, "llvm-raw")
-
-llvm_configure = use_repo_rule("@llvm-raw//utils/bazel:configure.bzl", "llvm_configure")
-
-llvm_configure(
-    name = "llvm-project",
-    targets = ["X86"],
-)
