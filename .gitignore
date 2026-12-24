@@ -63,3 +63,6 @@ uv.lock
 
 # trash-cli
 .Trash-*/
+
+# LLVM TableGen
+tablegen_compile_commands.yml

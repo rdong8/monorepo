@@ -2,5 +2,9 @@
     "clangd.arguments": [
         "--completion-style=detailed",
         "--experimental-modules-support",
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "mlir.tablegen_compilation_databases": [
+        "${workspaceFolder}/tablegen_compile_commands.yml"
     ]
 }

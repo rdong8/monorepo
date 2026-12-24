@@ -2,6 +2,7 @@ load("@llvm-project//mlir:tblgen.bzl", "gentbl_cc_library")
 load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
 
 package(default_visibility = [
+    "//:__pkg__",
     "//docs:__pkg__",
     "//src:__subpackages__",
 ])
@@ -30,9 +31,6 @@ cc_library(
         include = ["**/*.hpp"],
         exclude = ["tests/"],
     ),
-    implementation_deps = [
-        "@cpptrace",
-    ],
     module_interfaces = glob(
         include = ["**/*.cppm"],
         exclude = ["tests/"],
@@ -44,6 +42,9 @@ cc_library(
         "@llvm-project//llvm:Support",
         "@magic_enum",
         "@std_module",
+    ],
+    implementation_deps = [
+        "@cpptrace",
     ],
 )
 

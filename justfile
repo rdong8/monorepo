@@ -37,6 +37,9 @@ run target=targets: (bazel "run" target)
 [doc]
 compile_commands: (build "//src/...") (run "@hedron_compile_commands//:refresh_all")
 
+tablegen_compile_commands:
+    bazel run //:tablegen_compile_commands
+
 update-preset: (run "//:preset.update")
 
 docs: (run "//docs:serve")

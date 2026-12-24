@@ -1,8 +1,16 @@
 load("@bazelrc-preset.bzl", "bazelrc_preset")
+load("//bazel:tablegen_compile_commands.bzl", "tablegen_compile_commands")
 
 bazelrc_preset(
     name = "preset",
     strict = True,  # Enable this to opt-in to flags that are flipped in the upcoming major release
+)
+
+tablegen_compile_commands(
+    name = "tablegen_compile_commands",
+    targets = [
+        "//src/toy",
+    ],
 )
 
 exports_files([
