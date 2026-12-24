@@ -1,6 +1,4 @@
-#pragma once
-
-/// @file ToyOptions.hpp
+/// @file
 /// @brief TableGen option definitions header.
 ///
 /// This header bridges TableGen's generated option parser with C++20 modules:
@@ -9,6 +7,8 @@
 /// 2. The generated struct definition requires pre-declaration of the `toy::Action` enum.
 /// 3. Declaring the struct in a traditional header avoids symbol lookup ambiguities
 ///    when instantiating LLVM option templates across module units.
+
+#pragma once
 
 #include <cstdint>
 
