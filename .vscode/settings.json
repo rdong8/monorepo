@@ -5,6 +5,7 @@
     ],
     "python-envs.defaultEnvManager": "ms-python.python:system",
     "mlir.tablegen_compilation_databases": [
-        "${workspaceFolder}/tablegen_compile_commands.yml"
+        // TODO: https://github.com/llvm/llvm-project/pull/256226
+        "/home/dev/projects/monorepo/tablegen_compile_commands.yml"
     ]
 }
