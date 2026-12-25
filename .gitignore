@@ -66,3 +66,7 @@ uv.lock
 
 # LLVM TableGen
 tablegen_compile_commands.yml
+
+# bazel_cc_meta
+dependency_issues.json
+target_exports.json

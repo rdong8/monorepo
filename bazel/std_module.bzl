@@ -33,6 +33,8 @@ cc_library(
 cc_library(
     name = "std_module",
     deps = [":std"],
+    # For bazel_cc_meta
+    tags = ["cc_meta_forward_exports"],
 )
 """,
         executable = False,

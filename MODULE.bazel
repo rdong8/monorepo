@@ -62,9 +62,18 @@ register_toolchains("@llvm_toolchain//:all")
 
 # Dev dependencies
 
+bazel_dep(name = "bazel_cc_meta", version = "0.2.1")
+
 bazel_dep(name = "graphviz", version = "14.0.0.bcr.3", dev_dependency = True)
 bazel_dep(name = "hedron_compile_commands", dev_dependency = True)
 bazel_dep(name = "rules_doxygen", version = "2.6.4", dev_dependency = True)
+
+## bazel_cc_meta
+git_override(
+    module_name = "bazel_cc_meta",
+    commit = "5d8eda1dc93efcdda377945870d9f82adfadca75",
+    remote = "https://github.com/rdong8/bazel_cc_meta",
+)
 
 ## hedron_compile_commands
 ## TODO: use https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2977r1.html
