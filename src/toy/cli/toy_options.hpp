@@ -10,12 +10,10 @@
 
 #pragma once
 
-#include <cstdint>
-
 namespace toy
 {
 
-enum class Action : std::uint8_t
+enum class Action
 {
     None,
     DumpAST,

@@ -30,7 +30,6 @@ struct Location
     Position column{};
 };
 
-// NOLINTNEXTLINE(performance-enum-size)
 enum class Token : Character
 {
     Semicolon = ';',

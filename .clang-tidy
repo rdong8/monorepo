@@ -10,6 +10,7 @@ Checks:
   google-explicit-constructor,
   modernize-*,
   performance-*,
+  -performance-enum-size,
   readability-*,
   readability-identifier-naming,
   -readability-avoid-return-with-void-value,
