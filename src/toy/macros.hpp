@@ -1,7 +1,7 @@
-#pragma once
+/// @file
+/// Macros shared across module partitions.
 
-/// @file macros.hpp
-/// @brief Macros shared across module partitions.
+#pragma once
 
 #include <cpptrace/cpptrace.hpp>
 #include <llvm/Support/raw_ostream.h>

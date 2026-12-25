@@ -1,5 +1,5 @@
 /// @file
-/// @brief TableGen option definitions header.
+/// TableGen option definitions header.
 ///
 /// This header bridges TableGen's generated option parser with C++20 modules:
 /// 1. TableGen's OPTIONS_STRUCT_DECL unconditionally emits `#include` directives

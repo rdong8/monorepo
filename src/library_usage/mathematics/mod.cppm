@@ -1,5 +1,6 @@
 /// @file
-/// @brief A sample library containing math functions.
+/// A sample library containing math functions.
+///
 /// A documentation comment for the file like this one must be in any file you wish to be tracked by Doxygen.
 
 module;
