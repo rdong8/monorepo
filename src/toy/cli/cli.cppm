@@ -4,8 +4,7 @@ module;
 #include <llvm/ADT/StringRef.h>
 #include <llvm/Support/CommandLine.h>
 
-// Required for TableGen options struct declaration; see ToyOptions.hpp for details.
-#include "src/toy/cli/toy_options.hpp"
+#include "src/toy/cli/options.hpp"
 
 export module toy:cli;
 

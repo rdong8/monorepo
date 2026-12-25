@@ -1,8 +1,8 @@
-#include "src/toy/cli/toy_options.hpp"
+#include "src/toy/cli/options.hpp"
 
 #include <llvm/Option/LibraryOptions.h>
 
 #define OPTIONS_STRUCT_DEFS
-#include "ToyOptions.inc"
+#include "src/toy/cli/options.hpp.inc"
 
 LLVM_REGISTER_LIBRARY_OPTIONS(toy::ToyOptions)

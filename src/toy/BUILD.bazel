@@ -1,4 +1,4 @@
-load("@llvm-project//mlir:tblgen.bzl", "gentbl_cc_library")
+load("@llvm-project//mlir:tblgen.bzl", "gentbl_cc_library", "td_library")
 load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
 
 package(default_visibility = [
@@ -9,13 +9,42 @@ package(default_visibility = [
 
 exports_files(["BUILD.bazel"])
 
-gentbl_cc_library(
+td_library(
     name = "ToyOptionsTableGen",
-    strip_include_prefix = "cli",
-    tbl_outs = {"cli/ToyOptions.inc": ["-gen-opt-parser-defs"]},
-    tblgen = "@llvm-project//llvm:llvm-min-tblgen",
-    td_file = "cli/ToyOptions.td",
+    srcs = ["cli/Options.td"],
     deps = ["@llvm-project//llvm:OptParserTdFiles"],
+)
+
+gentbl_cc_library(
+    name = "ToyOptionsTableGenIncludes",
+    strip_include_prefix = "cli",
+    tbl_outs = {"cli/options.hpp.inc": ["-gen-opt-parser-defs"]},
+    tblgen = "@llvm-project//llvm:llvm-min-tblgen",
+    td_file = "cli/Options.td",
+    deps = [":ToyOptionsTableGen"],
+)
+
+td_library(
+    name = "ToyOpsTableGen",
+    srcs = ["mlir/Ops.td"],
+    deps = [
+        "@llvm-project//mlir:FunctionInterfacesTdFiles",
+        "@llvm-project//mlir:OpBaseTdFiles",
+        "@llvm-project//mlir:SideEffectInterfacesTdFiles",
+    ],
+)
+
+gentbl_cc_library(
+    name = "ToyOpsTableGenIncludes",
+    tbl_outs = {
+        "mlir/ops.hpp.inc": ["-gen-op-decls"],
+        "mlir/ops.cpp.inc": ["-gen-op-defs"],
+        "mlir/dialect.hpp.inc": ["-gen-dialect-decls"],
+        "mlir/dialect.cpp.inc": ["-gen-dialect-defs"],
+    },
+    tblgen = "@llvm-project//mlir:mlir-tblgen",
+    td_file = "mlir/Ops.td",
+    deps = [":ToyOpsTableGen"],
 )
 
 cc_library(
@@ -39,7 +68,7 @@ cc_library(
         exclude = ["tests/"],
     ),
     deps = [
-        ":ToyOptionsTableGen",
+        ":ToyOptionsTableGenIncludes",
         "//src/utility",
         "@llvm-project//llvm:Option",
         "@llvm-project//llvm:Support",
