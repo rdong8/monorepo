@@ -1,5 +1,5 @@
 export module toy;
 
 export import :cli;
-export import :frontend;
+export import :syntax;
 export import :utility;

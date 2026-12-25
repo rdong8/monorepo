@@ -16,7 +16,7 @@ module;
 
 #include "src/toy/macros.hpp"
 
-export module toy:frontend.lexer;
+export module toy:syntax.lexer;
 
 import std;
 

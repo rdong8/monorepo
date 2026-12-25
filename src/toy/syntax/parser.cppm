@@ -14,14 +14,14 @@ module;
 #include <llvm/Support/Casting.h>
 #include <llvm/Support/raw_ostream.h>
 
-export module toy:frontend.parser;
+export module toy:syntax.parser;
 
 import std;
 
 import utility;
 
-import :frontend.ast;
-import :frontend.lexer;
+import :syntax.ast;
+import :syntax.lexer;
 import :utility;
 
 export namespace toy

@@ -16,11 +16,11 @@ module;
 #include <llvm/ADT/StringRef.h>
 #include <llvm/Support/raw_ostream.h>
 
-export module toy:frontend.ast;
+export module toy:syntax.ast;
 
 import std;
 
-import :frontend.lexer;
+import :syntax.lexer;
 
 export namespace toy
 {

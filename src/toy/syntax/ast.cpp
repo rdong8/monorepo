@@ -18,12 +18,12 @@ module;
 #include <llvm/Support/raw_ostream.h>
 #include <magic_enum/magic_enum.hpp>
 
-module toy:frontend.ast.impl;
+module toy:syntax.ast.impl;
 
 import std;
 
-import :frontend.ast;
-import :frontend.lexer;
+import :syntax.ast;
+import :syntax.lexer;
 import :utility;
 
 namespace toy
