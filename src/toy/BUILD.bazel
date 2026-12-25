@@ -20,7 +20,7 @@ gentbl_cc_library(
 
 cc_library(
     name = "toy",
-    srcs = glob(
+    srcs = ["macros.hpp"] + glob(
         include = ["**/*.cpp"],
         exclude = [
             "tests/",
@@ -29,7 +29,10 @@ cc_library(
     ),
     hdrs = glob(
         include = ["**/*.hpp"],
-        exclude = ["tests/"],
+        exclude = [
+            "tests/",
+            "macros.hpp",
+        ],
     ),
     module_interfaces = glob(
         include = ["**/*.cppm"],
