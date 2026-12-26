@@ -71,7 +71,7 @@ bazel_dep(name = "rules_doxygen", version = "2.6.4", dev_dependency = True)
 ## bazel_cc_meta
 git_override(
     module_name = "bazel_cc_meta",
-    commit = "12dcd455637da5dd0dcd6362ba2e5c8b6cc317f0",
+    commit = "da0c9ba59df8a442d200bc50a739bb6896aeaf78",
     remote = "https://github.com/rdong8/bazel_cc_meta",
 )
 
