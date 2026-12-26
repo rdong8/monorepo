@@ -51,7 +51,7 @@ llvm.toolchain(
             "-D_DEFAULT_SOURCE",
         ],
     },
-    cxx_standard = {"": "c++2d"},
+    cxx_standard = {"": "c++26"},
     linker = {"": "mold"},
     linker_version = "latest",
     llvm_version = "23.1.7",
