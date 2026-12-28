@@ -510,7 +510,7 @@
     },
     "//bazel/llvm:extension.bzl%llvm_raw": {
       "general": {
-        "bzlTransitiveDigest": "t2OIItX7sEEyYM5cyfCJvWnqMaOvRbebCCO6TmBRYoE=",
+        "bzlTransitiveDigest": "W+RbHY1XL5G11tWkPItw150KuMI9VarD0b8SxJyEg3A=",
         "usagesDigest": "5t1ERFVAS9rFszQQ+PvMzkbt1JDrWmpFJDi1ML/vj1U=",
         "recordedInputs": [
           "REPO_MAPPING:,bazel_tools bazel_tools"
@@ -526,8 +526,8 @@
               "patches": [
                 "@@//bazel/llvm/patches:export_toy_tests.patch"
               ],
-              "strip_prefix": "llvm-project-314db007409bf98c796ae09a722cdee899183d65",
-              "url": "https://github.com/rdong8/llvm-project/archive/314db007409bf98c796ae09a722cdee899183d65.tar.gz"
+              "strip_prefix": "llvm-project-a06a67f427b0f734d8cb350092eaf94cecd4cf6c",
+              "url": "https://github.com/rdong8/llvm-project/archive/a06a67f427b0f734d8cb350092eaf94cecd4cf6c.tar.gz"
             }
           }
         }
