@@ -7,12 +7,11 @@ package(default_visibility = [
 
 cc_library(
     name = "utility",
-    implementation_deps = [
-        "@cpptrace",
-        "@std_module",
-    ],
     module_interfaces = [
         "mod.cppm",
         "stacktrace.cppm",
+    ],
+    implementation_deps = [
+        "@cpptrace",
     ],
 )

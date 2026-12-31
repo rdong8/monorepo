@@ -10,6 +10,5 @@ cc_test(
         "//src/library_usage:library_usage.mathematics",
         "@googletest//:gtest",
         "@googletest//:gtest_main",
-        "@std_module",
     ],
 )
